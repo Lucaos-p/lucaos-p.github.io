@@ -1,0 +1,192 @@
+/* Base typography */
+:root {
+    --green-700: #2f855a;
+    --gray-100: #e8ecef;
+    color: #161616;
+    background: #fff;
+    scroll-behavior: auto;
+    scroll-padding-top: 0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Playfair Display', Georgia, serif;
+    line-height: 1.55;
+    text-rendering: auto;
+}
+
+body, h1, h2, h3, p {
+    margin: 0;
+}
+
+h1, h2, h3 { line-height: 1.15; }
+
+/* Hero block */
+header.hero-bg {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: clamp(24rem, 50vw, 38rem);
+    padding: 3rem 1.25rem;
+    background: #24201c url("../videos/hero-still.jpg") center / cover no-repeat;
+    color: #fff;
+    text-align: center;
+}
+
+header.hero-bg .container-media,
+header.hero-bg .container-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+header.hero-bg .container-media { z-index: 1; }
+
+header.hero-bg video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+header.hero-bg .container-overlay {
+    z-index: 2;
+    background: rgb(0 0 0 / 55%);
+}
+
+header .container-text {
+    position: relative;
+    z-index: 3;
+    max-width: 52rem;
+}
+
+header.hero-bg h1 {
+    margin: 0;
+    font-size: clamp(2.75rem, 8vw, 6.25rem);
+    line-height: 1.15;
+    letter-spacing: normal;
+}
+
+header.hero-bg p {
+    margin: 0.75rem auto 0;
+    max-width: 25ch;
+    font-size: clamp(1.45rem, 4vw, 3.5rem);
+    line-height: 1.2;
+}
+
+/* Main sections */
+main > section {
+    padding: clamp(2.5rem, 5vw, 5rem) 1.25rem;
+    max-width: none;
+}
+
+main > section p:not(.data) { margin-bottom: 0; }
+
+.column {
+    width: min(100%, clamp(25rem, 50vw, 43rem));
+    margin-inline: auto;
+}
+
+h2 {
+    margin-bottom: 1.1rem;
+    font-size: clamp(2rem, 4.5vw, 3.65rem);
+    scroll-margin-top: 1rem;
+}
+
+.section-selector-1,
+.section-selector-6 {
+    background: var(--green-700);
+    color: #fff;
+    text-align: center;
+}
+
+.section-selector-1 p,
+.section-selector-6 .column p {
+    font-size: clamp(1.15rem, 2.25vw, 1.6rem);
+}
+
+.section-selector-6 .column p {
+    max-width: 28ch;
+    margin-inline: auto;
+    line-height: 1.3;
+}
+
+.section-selector-1 a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+}
+
+.section-selector-1 a:hover { text-decoration-thickness: 0.14em; }
+
+.section-selector-1 a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.product p { font-size: clamp(1rem, 1.55vw, 1.2rem); }
+
+.product { background: #fff; }
+
+.product h2,
+.product p { color: inherit; }
+
+.section-selector-2,
+.section-selector-4 { background: var(--gray-100); }
+
+.product figure { margin: 0.75rem 0 1.15rem; }
+
+.product img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+}
+
+/* Happy Customers */
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: 65rem;
+    margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+}
+
+.benefits h3 {
+    margin-bottom: 0.45rem;
+    font-size: 1.25rem;
+}
+
+.benefit-icon {
+    display: block;
+    width: clamp(2rem, 4.5vw, 3rem);
+    height: auto;
+    margin: 0 auto 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 48rem) {
+    .benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 28rem) {
+    .benefits {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 22rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header.hero-bg .container-media {
+        display: none;
+    }
+}
+

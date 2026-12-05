@@ -1,0 +1,165 @@
+/* Portfolio shell only. The six course exercises keep their own visual language. */
+body.lucas-theme {
+    --ink: #0b1220;
+    --panel: #111d2e;
+    --line: #2a4357;
+    --ice: #f1f5f9;
+    --accent: #7dd3fc;
+    --muted: #becddd;
+    background: var(--ink);
+    color: var(--ice);
+}
+.lucas-theme .site-nav {
+    background: #0d1626;
+    border-bottom: 1px solid var(--line);
+}
+.lucas-theme .site-nav a[aria-current="page"] {
+    text-underline-offset: .45em;
+    text-decoration: underline;
+}
+.lucas-theme a:focus-visible,
+.lucas-theme button:focus-visible,
+.lucas-theme input:focus-visible,
+.lucas-theme textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+.lucas-theme > .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #111d2e;
+    background-image:
+        radial-gradient(ellipse at 87% 14%, #16415b 0, transparent 56%),
+        linear-gradient(155deg, #17243b 0%, #0c1525 70%);
+    border-bottom: 1px solid var(--line);
+}
+.lucas-theme > .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .20;
+    background:
+        linear-gradient(to right, #5f91ae40 1px, transparent 1px),
+        linear-gradient(to bottom, #5f91ae40 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(120deg, transparent 10%, #000 65%);
+}
+.lucas-theme > .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 9%;
+    right: -5%;
+    width: clamp(17rem, 42vw, 40rem);
+    height: clamp(3rem, 7vw, 7rem);
+    border: 1px solid #7dd3fc30;
+    border-radius: 50%;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+.lucas-theme .site-kicker {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 0 0 .85rem;
+    color: var(--accent);
+    font: 600 .75rem/1.5 ui-monospace, Consolas, monospace;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.lucas-theme .site-kicker::before {
+    content: "";
+    inline-size: 1.65rem;
+    block-size: .55rem;
+    flex: none;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    transform: rotate(-9deg);
+}
+.lucas-theme .hero h1 {
+    color: var(--ice);
+    font-weight: 650;
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    text-wrap: balance;
+    white-space: normal;
+    overflow-wrap: normal;
+    font-size: clamp(2.6rem, 7.1vw, 5.85rem);
+}
+.lucas-theme .hero h1 span { color: var(--accent); }
+.lucas-theme .hero h2 {
+    color: var(--muted);
+    max-width: 34ch;
+    margin-top: 1rem;
+    font-size: clamp(1.05rem, 2.15vw, 1.6rem);
+    line-height: 1.5;
+}
+.lucas-theme .hero-min-height { min-height: min(610px, 77vh); }
+.lucas-theme .hero-split-media,
+.lucas-theme .form-split-media {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 1.1rem;
+    padding: .5rem;
+    background: var(--panel);
+}
+.lucas-theme :is(.hero-split-media, .form-split-media) img {
+    display: block;
+    border-radius: .75rem;
+}
+.lucas-theme .three-col,
+.lucas-theme .form-split { background: var(--ink); }
+.lucas-theme .three-col-card {
+    border: 1px solid var(--line);
+    border-radius: .95rem;
+    overflow: clip;
+    background: var(--panel);
+    counter-increment: project;
+}
+.lucas-theme .three-col-grid { counter-reset: project; }
+.lucas-theme .three-col-card:focus-within,
+.lucas-theme .three-col-card:hover {
+    border-color: #68b7dd;
+}
+.lucas-theme .three-col-image {
+    border-bottom: 1px solid var(--line);
+}
+.lucas-theme .three-col-card-body {
+    padding: clamp(1rem, 2vw, 1.45rem);
+}
+.lucas-theme .three-col-card-body::before {
+    content: counter(project, decimal-leading-zero) " /";
+    font: 600 .75rem/1 ui-monospace, Consolas, monospace;
+    letter-spacing: .10em;
+    color: var(--accent);
+}
+.lucas-theme .three-col-card-body h3 {
+    margin-top: .55rem;
+    font-weight: 650;
+}
+.lucas-theme .form-split-text { min-width: 0; }
+.lucas-theme .form-split-field {
+    color: var(--ice);
+    border-color: #64849c;
+    background: #142235;
+}
+.lucas-theme .site-footer {
+    border-top: 1px solid var(--line);
+}
+.lucas-theme .site-footer-name { font-size: clamp(1.85rem, 4vw, 3rem); }
+.lucas-theme .site-footer-tagline { font-size: clamp(1.05rem, 2vw, 1.4rem); }
+.lucas-theme .site-footer-main { background: #101b2c; }
+@media (max-width: 480px) {
+    .lucas-theme > .hero { padding-block: 3rem; }
+    .lucas-theme .hero h1 { font-size: clamp(2.35rem, 10.6vw, 3.15rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lucas-theme *, .lucas-theme *::before, .lucas-theme *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

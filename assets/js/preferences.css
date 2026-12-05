@@ -1,0 +1,8 @@
+.preferences-button, .cookie-dialog button { background:#102338; color:white; border:1px solid #9ccbea; border-radius:.4rem; padding:.6rem 1rem; cursor:pointer; font:inherit }
+.preferences-button { display:block; margin:1rem auto }
+.cookie-dialog { position:fixed; inset:0; margin:auto; background:#fff; color:#102338; padding:1.5rem; border-radius:.6rem; width:min(30rem,92vw); max-height:90vh; overflow:auto; font:1rem/1.5 system-ui }
+.cookie-dialog::backdrop { background:#07121bbf }
+.cookie-dialog h2 { font-size:1.5rem; font-weight:bold }
+.cookie-dialog label,.cookie-dialog p { display:block; margin:.75rem 0 }
+.cookie-dialog a { text-decoration:underline }
+.cookie-dialog button { margin:.25rem 0 }

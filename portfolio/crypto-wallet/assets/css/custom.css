@@ -6,4 +6,9 @@ header h1 { font-size: var(--font-size-xxxl) }
 
 .section-selector-1 { background-color: var(--trend-700) }
 .section-selector-1 > .badge span { color: var(--white-000) }
-.section-selector-1 > .badge span {background-color: var (--trend-700) }
+.section-selector-1 > .badge span {background-color: var(--trend-700) }
+.wallet-split,.wallet-benefits > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:3rem }
+.wallet-split img,.wallet-split iframe { width:100%; border:0 } .wallet-split iframe { aspect-ratio:16/9 }
+.trading,.wallet-benefits { background:#101e36; color:white }
+.wallet-benefits > div { grid-template-columns:repeat(3,minmax(0,1fr)) }
+@media(max-width:700px) { .wallet-split,.wallet-benefits > div { grid-template-columns:1fr } }

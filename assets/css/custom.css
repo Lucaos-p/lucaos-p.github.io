@@ -1,0 +1,34 @@
+/* CA3 typography and hero image on the original portfolio theme. */
+body.lucas-theme {
+    --heading-font: "Bricolage Grotesque", system-ui, sans-serif;
+    --body-font: "Source Sans 3", system-ui, sans-serif;
+    font-family: var(--body-font);
+}
+
+.lucas-theme :is(h1, h2, h3, .hero h1, .site-footer-name) {
+    font-family: var(--heading-font);
+}
+
+.lucas-theme :is(.site-kicker, .panel-label, .cookie-dialog) {
+    font-family: var(--body-font);
+}
+
+.lucas-theme .hero-centered > .hero-content { margin-inline: auto; }
+
+.lucas-theme .identity-panel.network-hero {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: var(--green-deep);
+}
+
+.lucas-theme .network-hero::before { content: none; }
+.lucas-theme .network-hero img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 760px) {
+    .lucas-theme .network-hero img { max-height: 23rem; aspect-ratio: 5 / 4; }
+}
+
+@media (max-width: 480px) {
+    .lucas-theme .site-nav-bar { gap: .75rem; padding-inline: 1rem; }
+}
